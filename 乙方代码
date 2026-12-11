@@ -1,0 +1,16 @@
+# 杭电校园7-Eleven临期食品动态折扣与库存管理系统
+
+《管理信息系统设计》课程项目：功能模块设计、数据库设计、甲方汇报材料。
+
+## 目录
+- docs/01-功能模块设计.md
+- docs/02-数据库设计说明书.md（ER 图：docs/er-diagram.png）
+- docs/03-汇报要点（甲方沟通版）.md
+- sql/schema.sql 建库建表（MySQL 8.0）
+- sql/init_data.sql 模拟演示数据
+
+## 建库
+```sql
+source sql/schema.sql;
+source sql/init_data.sql;
+```
