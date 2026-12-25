@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户管理 · 用户管理信息系统</title>
+    <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+<header class="app-header">
+    <div class="header-inner">
+        <div class="header-logo"><span class="mark">◈</span><span>用户管理信息系统</span></div>
+        <div class="header-right">
+            <span class="user-chip"><span class="dot"></span>当前用户：<b id="currentUser">-</b></span>
+            <button class="btn btn-ghost btn-sm" id="logoutBtn">退出登录</button>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="page-head">
+        <div>
+            <h1>用户管理中心</h1>
+            <p>在这里查询、新增、修改与删除用户信息，所有操作均通过 REST 接口完成</p>
+        </div>
+        <button class="btn btn-primary" id="addBtn">＋ 新增用户</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card"><div class="stat-icon i1">◉</div><div><div class="stat-label">用户总数</div><div class="stat-value" id="statTotal">-</div></div></div>
+        <div class="stat-card"><div class="stat-icon i2">♂</div><div><div class="stat-label">男性用户</div><div class="stat-value" id="statMale">-</div></div></div>
+        <div class="stat-card"><div class="stat-icon i3">♀</div><div><div class="stat-label">女性用户</div><div class="stat-value" id="statFemale">-</div></div></div>
+        <div class="stat-card"><div class="stat-icon i4">◎</div><div><div class="stat-label">平均年龄</div><div class="stat-value" id="statAvg">-</div></div></div>
+    </div>
+
+    <div class="panel">
+        <div class="toolbar">
+            <div class="search-wrap">
+                <input class="input" id="keyword" placeholder="搜索用户名 / 手机号 / 邮箱">
+            </div>
+            <select class="select" id="sexFilter">
+                <option value="">全部性别</option><option value="男">男</option><option value="女">女</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="searchBtn">查询</button>
+            <button class="btn btn-ghost btn-sm" id="resetBtn">重置</button>
+            <span class="spacer"></span>
+            <span class="muted" style="font-size:12.5px">每页 5 条</span>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>用户名</th><th>年龄</th><th>性别</th><th>手机号</th><th>邮箱</th><th>创建时间</th><th style="text-align:right">操作</th>
+                </tr>
+                </thead>
+                <tbody id="userTableBody">
+                <tr><td colspan="7" class="loading-row">加载中...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="pagination">
+            <div class="page-info" id="pageInfo">-</div>
+            <div class="page-btns" id="pageBtns"></div>
+        </div>
+    </div>
+</div>
+
+<!-- 新增 / 修改 用户信息共用的表单弹窗（作业 1 + 作业 2） -->
+<div class="modal-overlay" id="formModal">
+    <div class="modal">
+        <div class="modal-head">
+            <h3 id="formTitle">新增用户</h3>
+            <button class="modal-close" data-close="formModal">×</button>
+        </div>
+        <div class="modal-body">
+            <form id="userForm" autocomplete="off">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="fUsername">用户名<span class="req">*</span></label>
+                        <input class="input" id="fUsername" placeholder="3~20 位">
+                    </div>
+                    <div class="field">
+                        <label for="fAge">年龄</label>
+                        <input class="input" id="fAge" type="number" min="0" max="120" placeholder="0~120">
+                    </div>
+                    <div class="field" id="passwordField">
+                        <label for="fPassword">密码<span class="req">*</span></label>
+                        <input class="input" id="fPassword" type="password" placeholder="请设置密码">
+                    </div>
+                    <div class="field">
+                        <label for="fSex">性别</label>
+                        <select class="select" id="fSex">
+                            <option value="">请选择</option><option value="男">男</option><option value="女">女</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="fPhone">手机号</label>
+                        <input class="input" id="fPhone" placeholder="11 位手机号">
+                    </div>
+                    <div class="field">
+                        <label for="fEmail">邮箱</label>
+                        <input class="input" id="fEmail" placeholder="name@example.com">
+                    </div>
+                </div>
+                <div class="form-error" id="formError"></div>
+            </form>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-ghost" data-close="formModal">取消</button>
+            <button class="btn btn-primary" id="saveBtn">保 存</button>
+        </div>
+    </div>
+</div>
+
+<!-- 删除确认弹窗 -->
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal small">
+        <div class="modal-head">
+            <h3>确认删除</h3>
+            <button class="modal-close" data-close="deleteModal">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="confirm-text">确定要删除用户 <b id="deleteName"></b> 吗？<br>删除后该用户数据将从列表中移除，此操作不可撤销。</div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-ghost" data-close="deleteModal">取消</button>
+            <button class="btn btn-danger" id="confirmDeleteBtn">确认删除</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/user.js"></script>
+</body>
+</html>

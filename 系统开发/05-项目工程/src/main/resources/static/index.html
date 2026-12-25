@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 · 用户管理信息系统</title>
+    <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-brand">
+            <div class="brand-logo"><span class="mark">◈</span><span>用户管理信息系统</span></div>
+            <div>
+                <div class="brand-title">让信息管理<br>更简单一点</div>
+                <div class="brand-desc">基于 SpringBoot 与 MyBatis 的分层信息系统，覆盖注册、登录、用户查询、新增、修改与删除的完整业务闭环。</div>
+                <div class="brand-tags">
+                    <span>SpringBoot 3.5</span><span>MyBatis</span><span>RESTful</span><span>Vibe Coding</span>
+                </div>
+            </div>
+            <div class="brand-foot">第 4 章 Vibe Coding · 课程综合项目</div>
+        </div>
+        <div class="auth-panel">
+            <h2>欢迎回来</h2>
+            <p class="sub">请登录你的账号以继续</p>
+            <form id="loginForm" autocomplete="off">
+                <div class="field">
+                    <label for="username">用户名<span class="req">*</span></label>
+                    <input class="input" id="username" name="username" placeholder="请输入用户名" value="admin">
+                </div>
+                <div class="field">
+                    <label for="password">密码<span class="req">*</span></label>
+                    <input class="input" id="password" name="password" type="password" placeholder="请输入密码" value="123456">
+                </div>
+                <div class="form-error" id="formError"></div>
+                <button class="btn btn-primary btn-block" type="submit" id="submitBtn">登 录</button>
+            </form>
+            <div class="auth-switch">还没有账号？<a href="register.html">立即注册</a></div>
+            <div class="demo-tip">演示账号：admin / 123456　（H2 内存库，重启后数据回到初始状态）</div>
+        </div>
+    </div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

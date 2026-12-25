@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.usermgmt.mapper.UserMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.usermgmt.entity.UserInfo">
+        <id column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="age" property="age"/>
+        <result column="sex" property="sex"/>
+        <result column="phone" property="phone"/>
+        <result column="email" property="email"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        username, password, age, sex, phone, email, create_time, update_time
+    </sql>
+
+    <select id="selectAllUserInfo" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from userinfo
+        order by username
+    </select>
+
+    <select id="selectByUsername" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from userinfo
+        where username = #{username}
+    </select>
+
+    <select id="selectByUsernameAndPassword" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from userinfo
+        where username = #{username} and password = #{password}
+    </select>
+
+    <insert id="insertUserInfo" parameterType="com.example.usermgmt.entity.UserInfo">
+        insert into userinfo (username, password, age, sex, phone, email)
+        values (#{username}, #{password}, #{age}, #{sex}, #{phone}, #{email})
+    </insert>
+
+    <!-- 已有的删除功能：新增 SQL 时以此为风格参照 -->
+    <delete id="deleteUserInfo">
+        delete from userinfo where username = #{username}
+    </delete>
+
+    <!-- 文档 1.5 第 2 步：仿照已有 deleteUserInfo 的写法，新增更新用户信息的 updateUserInfo SQL -->
+    <update id="updateUserInfo">
+        update userinfo
+        set age = #{age}, sex = #{sex}, phone = #{phone}, email = #{email}
+        where username = #{username}
+    </update>
+
+    <!-- 进阶：分页检索，全部使用 #{} 预编译占位符，keyword 在 Java 侧拼接 % 后传入 -->
+    <sql id="Condition_Where">
+        <where>
+            <if test="sex != null and sex != ''">
+                and sex = #{sex}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                and (username like #{keyword} or phone like #{keyword} or email like #{keyword})
+            </if>
+        </where>
+    </sql>
+
+    <select id="selectByCondition" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from userinfo
+        <include refid="Condition_Where"/>
+        order by username
+        limit #{pageSize} offset #{offset}
+    </select>
+
+    <select id="countByCondition" resultType="int">
+        select count(1) from userinfo
+        <include refid="Condition_Where"/>
+    </select>
+
+</mapper>
