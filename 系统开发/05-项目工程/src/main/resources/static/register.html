@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 · 用户管理信息系统</title>
+    <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-brand">
+            <div class="brand-logo"><span class="mark">◈</span><span>用户管理信息系统</span></div>
+            <div>
+                <div class="brand-title">创建账号<br>开始使用</div>
+                <div class="brand-desc">填写基本信息即可完成注册，注册成功后可使用该账号登录用户管理中心。</div>
+                <div class="brand-tags">
+                    <span>用户名唯一</span><span>参数校验</span><span>统一结果码</span>
+                </div>
+            </div>
+            <div class="brand-foot">第 4 章 Vibe Coding · 课程综合项目</div>
+        </div>
+        <div class="auth-panel">
+            <h2>创建账号</h2>
+            <p class="sub">填写以下信息完成注册</p>
+            <form id="registerForm" autocomplete="off">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="username">用户名<span class="req">*</span></label>
+                        <input class="input" id="username" placeholder="3~20 位">
+                    </div>
+                    <div class="field">
+                        <label for="age">年龄</label>
+                        <input class="input" id="age" type="number" min="0" max="120" placeholder="0~120">
+                    </div>
+                    <div class="field">
+                        <label for="password">密码<span class="req">*</span></label>
+                        <input class="input" id="password" type="password" placeholder="请设置密码">
+                    </div>
+                    <div class="field">
+                        <label for="confirmPassword">确认密码<span class="req">*</span></label>
+                        <input class="input" id="confirmPassword" type="password" placeholder="再次输入密码">
+                    </div>
+                    <div class="field">
+                        <label for="sex">性别</label>
+                        <select class="select" id="sex">
+                            <option value="">请选择</option><option value="男">男</option><option value="女">女</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="phone">手机号</label>
+                        <input class="input" id="phone" placeholder="11 位手机号">
+                    </div>
+                    <div class="field full">
+                        <label for="email">邮箱</label>
+                        <input class="input" id="email" placeholder="name@example.com">
+                    </div>
+                </div>
+                <div class="form-error" id="formError"></div>
+                <button class="btn btn-primary btn-block" type="submit" id="submitBtn">注 册</button>
+            </form>
+            <div class="auth-switch">已有账号？<a href="index.html">返回登录</a></div>
+        </div>
+    </div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>
